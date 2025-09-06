@@ -27,7 +27,7 @@ const conversationDetailsController = asyncHandler(async(req,res)=>{
       sendResponse(res,{
                     statusCode : 200,
                     success : true,
-                    message : 'Retrived all conversation',
+                    message : 'Retrived all conversation details',
                     data: data
                 });
 
@@ -42,8 +42,15 @@ const conversationMessagesController = asyncHandler(async(req,res)=>{
       sendResponse(res,{
                     statusCode : 200,
                     success : true,
-                    message : 'Retrived all conversation',
+                    message : 'Retrived all messages',
                     data: data
                 });
 
 });
+
+
+export const conversationControllers = {
+    listOfCoversationController,
+    conversationDetailsController,
+    conversationMessagesController
+}

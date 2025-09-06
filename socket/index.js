@@ -26,9 +26,16 @@ const socketConnection = (io) => {
       try {
         const c = await Conversation.findById(conversationId);
         if (!c) return socket.emit("error", { message: "Conversation not found" });
-        const isMember =
-          String(c.client) === userId || String(c.jobSeeker) === userId;
-        if (!isMember) return socket.emit("error", { message: "Not a participant" });
+       
+        // Save membership in socket session
+            socket.conversations = socket.conversations || {};
+            socket.conversations[conversationId] = {
+                client: String(conv.client),
+                jobSeeker: String(conv.jobSeeker)
+            };
+
+
+
         socket.join(conversationId);
         socket.emit("conversation:joined", { conversationId });
       } catch {

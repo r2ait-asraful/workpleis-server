@@ -11,6 +11,7 @@ import reviewRouter from './routes/review.router.js';
 import forgotPasswordRouter from './routes/forgotPassword.router.js';
 import verificationRouter from './routes/verification.router.js';
 import conversationRouter from './routes/conversation.router.js';
+import appRouter from './routes/app.router.js';
 
 
 
@@ -28,6 +29,7 @@ app.use('/api/v1/reviews',reviewRouter);
 app.use('/api/v1/forgot/password',forgotPasswordRouter);
 app.use('/api/v1/verifications',verificationRouter);
 app.use('/api/v1/conversations',conversationRouter);
+app.use('/api/v1/app',appRouter);
 
 
  

@@ -15,6 +15,7 @@ taskRouter.get('/:id',authentication('CLIENT','JOB_SEEKER','ADMIN'),taskControll
 taskRouter.put('/:id',authentication('CLIENT'),taskControllers.updateTaskController);
 taskRouter.delete('/:id',authentication('CLIENT','ADMIN'),taskControllers.deleteTaskController);
 taskRouter.get('/client/my-tasks',authentication('CLIENT'),taskControllers.getTasksByClientController);
+taskRouter.get('/search/jobs',taskControllers.searchTaskByTitleController);
 
 
 

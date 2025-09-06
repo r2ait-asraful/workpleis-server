@@ -24,6 +24,13 @@ const createUserService =async(payload)=>{
 }
 
 
+const userProfileDetailsService = async(userId)=>{
+    const profileDetails = await User.findById(userId).select('-password').populate('address');
+    return profileDetails;
+}
+
+
 export const userServices = {
-    createUserService
+    createUserService,
+    userProfileDetailsService
 }

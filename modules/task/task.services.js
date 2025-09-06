@@ -11,8 +11,12 @@ const createTaskService =async(payload,userId)=>{
 
 // Get all tasks
 const getAllTasksService = async (queries) => {
+  const page = parseInt(queries.page) || 1;  
+  const limit = parseInt(queries.limit) || 10;  
+  const skip = (page - 1) * limit;
 
   const query = {};
+  
 
   if (queries.location) {
     query.location = { $regex: queries.location, $options: "i" };
@@ -44,8 +48,12 @@ const getAllTasksService = async (queries) => {
     sortOption = { budget: 1 }; // lower → higher
   }
 
-  const tasks = await Task.find(query).sort(sortOption).populate("createdBy", "name email");
-  return tasks;
+  const tasks = await Task.find(query)
+  .sort(sortOption)
+  .skip(skip)
+  .limit(limit)
+  .populate("createdBy", "name email");
+  return {tasks, page,limit};
 };
 
 // Get single task by ID
@@ -88,6 +96,24 @@ const getTasksByClientService = async (clientId) => {
 };
 
 
+// search task by task title 
+const searchTaskByTaskTitleServices = async(title)=>{
+  if (!title) {
+    throw new AppError(400,"Search query is required")
+  }
+
+  
+    const tasks = await Task.find({
+     title : { $regex: title, $options: "i" }  
+    });
+
+
+    return  tasks;
+
+  }
+
+
+
 
 export const taskServices = {
     createTaskService,
@@ -95,5 +121,6 @@ export const taskServices = {
     getTaskByIdService,
     updateTaskService,
     deleteTaskService,
-    getTasksByClientService
+    getTasksByClientService,
+    searchTaskByTaskTitleServices
 }

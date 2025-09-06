@@ -17,13 +17,16 @@ const createTaskController = asyncHandler(async (req, res) => {
 
 // Get all tasks
 const getAllTasksController = asyncHandler(async (req, res) => {
-  const tasks = await taskServices.getAllTasksService(req.query);
+  const data = await taskServices.getAllTasksService(req.query);
    sendResponse(res,{
            statusCode : 200,
            success : true,
            message : 'All tasks retrived',
-           data : tasks,
-           meta : {count : tasks.length}
+           data : data.tasks,
+           meta : {
+            limit : tasks.limit,
+            page : data.page
+            }
        });
 });
 
@@ -81,6 +84,23 @@ const getTasksByClientController = asyncHandler(async (req, res) => {
        });
 });
 
+// search task by task title 
+
+const searchTaskByTitleController = asyncHandler(async (req, res) => {
+  const { title } = req.query;
+
+  const data = await taskServices.searchTaskByTaskTitleServices(title);
+  sendResponse(res,{
+           statusCode : 200,
+           success : true,
+           message : 'Searching tasks retrived',
+           data: data,
+           meta : {
+            count : data.length
+           }
+       });
+})
+
 
 export const taskControllers ={
     createTaskController,
@@ -88,7 +108,8 @@ export const taskControllers ={
     getTaskByIdController,
     updateTaskController,
     deleteTaskController,
-    getTasksByClientController
+    getTasksByClientController,
+    searchTaskByTitleController
     
 }
  
